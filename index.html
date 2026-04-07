@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qurban Appeal</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+
+  background: url('meat.jpg') no-repeat center center/cover;
+}
+
+/* DARK OVERLAY */
+.overlay {
+  background: rgba(0,0,0,0.55);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* TITLE */
+h1 {
+  font-size: 28px;
+  margin-top: 20px;
+}
+
+.subtitle {
+  color: #ddd;
+}
+
+/* BUTTON */
+.main-btn {
+  background: #1b5e20;
+  padding: 12px 25px;
+  border-radius: 30px;
+  display: inline-block;
+  margin: 20px 0;
+  font-weight: bold;
+}
+
+/* CARDS */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: linear-gradient(#ffe066, #f4d35e);
+  padding: 20px;
+  border-radius: 15px;
+  width: 120px;
+  cursor: pointer;
+  transition: 0.3s;
+  color: black;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.price {
+  background: black;
+  color: white;
+  padding: 8px;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* PAYMENT BOX */
+#paymentBox {
+  display: none;
+  background: white;
+  color: black;
+  padding: 20px;
+  margin-top: 25px;
+  border-radius: 15px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+input {
+  padding: 10px;
+  width: 80%;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 12px;
+  margin: 6px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+}
+
+.mtn { background: green; }
+.airtel { background: red; }
+.paypal { background: #003087; }
+.whatsapp { background: #25D366; }
+.cancel { background: gray; }
+
+.phone {
+  font-size: 22px;
+  font-weight: bold;
+  color: green;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+  <h1>QURBAN APPEAL 2026/1447H</h1>
+  <p class="subtitle">Give your Qurban. Feed a family. Earn reward.</p>
+
+  <div class="main-btn">CHOOSE YOUR QURBAN</div>
+
+  <div class="cards">
+    <div class="card" onclick="pay('Sheep','75')">
+      Sheep
+      <div class="price">75€</div>
+    </div>
+
+    <div class="card" onclick="pay('Goat','30')">
+      Goat
+      <div class="price">30€</div>
+    </div>
+
+    <div class="card" onclick="pay('Cow','250')">
+      Cow
+      <div class="price">250€</div>
+    </div>
+  </div>
+
+  <!-- PAYMENT -->
+  <div id="paymentBox">
+    <h2 id="animal"></h2>
+    <p id="amount"></p>
+
+    <p>Send to:</p>
+    <div class="phone">0702198554</div>
+
+    <p>Enter PIN (simulation)</p>
+    <input type="password" placeholder="Enter PIN">
+
+    <br>
+
+    <a id="mtnLink"><button class="mtn">MTN MoMo</button></a>
+    <a href="tel:*185#"><button class="airtel">Airtel Money</button></a>
+
+    <br>
+
+    <a href="https://www.paypal.com" target="_blank">
+      <button class="paypal">PayPal</button>
+    </a>
+
+    <a id="waLink" target="_blank">
+      <button class="whatsapp">WhatsApp</button>
+    </a>
+
+    <br>
+
+    <button class="cancel" onclick="closeBox()">Cancel</button>
+  </div>
+
+</div>
+
+<script>
+function pay(animal, price) {
+  document.getElementById("paymentBox").style.display = "block";
+  document.getElementById("animal").innerText = animal;
+  document.getElementById("amount").innerText = "Amount: €" + price;
+
+  document.getElementById("mtnLink").href = "tel:*165#";
+
+  let msg = "Hello, I want to pay for " + animal + " (€" + price + ")";
+  document.getElementById("waLink").href =
+    "https://wa.me/256702198554?text=" + encodeURIComponent(msg);
+}
+
+function closeBox() {
+  document.getElementById("paymentBox").style.display = "none";
+}
+</script>
+
+</body>
+</html>
